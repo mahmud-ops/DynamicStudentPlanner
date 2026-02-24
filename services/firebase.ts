@@ -1,16 +1,25 @@
 import { initializeApp } from 'firebase/app';
+import { getFirestore } from 'firebase/firestore';
+import { getMessaging } from 'firebase/messaging';
 
-// Placeholder Firebase configuration
+// Firebase configuration
 const firebaseConfig = {
-    apiKey: "PLACEHOLDER_API_KEY",
-    authDomain: "placeholder-project.firebaseapp.com",
-    projectId: "placeholder-project",
-    storageBucket: "placeholder-project.appspot.com",
-    messagingSenderId: "1234567890",
-    appId: "1:1234567890:web:abcdef123456"
+  apiKey: "AIzaSyBuUliKNPmJGKplPwCavf0qzHHurmf3X_M",
+  authDomain: "smartday-48d38.firebaseapp.com",
+  projectId: "smartday-48d38",
+  storageBucket: "smartday-48d38.firebasestorage.app",
+  messagingSenderId: "859626017515",
+  appId: "1:859626017515:android:af5e860c7dbf5c0aeca4ae"
 };
 
 // Initialize Firebase
-export const firebaseApp = initializeApp(firebaseConfig);
+const app = initializeApp(firebaseConfig);
 
-console.log('Firebase initialized with placeholder config');
+// Initialize Firestore
+export const db = getFirestore(app);
+
+// Initialize Messaging (for push notifications)
+export const messaging = getMessaging(app);
+
+// Export the Firebase app instance
+export const firebaseApp = app;
